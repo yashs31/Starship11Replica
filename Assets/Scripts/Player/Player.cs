@@ -12,6 +12,10 @@ public class Player : MonoBehaviour
     [SerializeField, Range(0.1f, 3f)] float joystickSensitivity = 1f;
     [SerializeField, Range(0f, 0.3f)] float joystickDeadzone = 0.05f;
     [SerializeField, Range(0.5f, 3f)] float responseExponent = 1.5f; // 1 = linear, >1 = finer small 
+
+    [Header("Fuel")]
+    [SerializeField] private FuelSystem fuelSystem;
+    [SerializeField] private float fuelBurnRate = 10f; // Units per second
     private Vector2 moveInput;
     private bool isThrusting;
     Rigidbody rb;
@@ -38,7 +42,7 @@ public class Player : MonoBehaviour
 
     private void UpdateMovement()
     {
-        if (isThrusting)
+        if (isThrusting && fuelSystem.TryConsume(fuelBurnRate * Time.fixedDeltaTime))
         {
             rb.AddRelativeForce(Vector3.up * thrustSpeed * Time.fixedDeltaTime);
         }

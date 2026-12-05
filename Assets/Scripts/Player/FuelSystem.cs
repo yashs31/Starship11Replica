@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using UnityEngine.Events;
 public class FuelSystem : MonoBehaviour
 {
     [Header("Tanks")]
@@ -14,19 +15,17 @@ public class FuelSystem : MonoBehaviour
     private float[] fuelTanks;
     private int activeTankIndex;
     private float timeSinceLastConsume;
-
-    public event Action<int, float> OnTankChanged;
-    public event Action NoFuelAvailable;
-
+    [SerializeField] private FuelEventChannelSO fuelChannel;
+    Action NoFuelAvailable;
     public int TankCount => tankCount;
     public bool HasFuel => activeTankIndex < fuelTanks.Length && fuelTanks[activeTankIndex] > 0f;
     public bool IsFull => activeTankIndex == 0 && fuelTanks[0] >= capacityPerTank;
     private void Awake()
     {
         fuelTanks = new float[tankCount];
+        fuelChannel.Initialize(tankCount);
         RefillAll();
     }
-
     private void Update()
     {
         if (!enableRegeneration || IsFull)
@@ -42,7 +41,7 @@ public class FuelSystem : MonoBehaviour
         for (int i = 0; i < fuelTanks.Length; i++)
         {
             fuelTanks[i] = capacityPerTank;
-            OnTankChanged?.Invoke(i, 1f);
+            fuelChannel.ReportTankChanged(i, fuelTanks[i] / capacityPerTank);
         }
         activeTankIndex = 0;
         timeSinceLastConsume = 0f;
@@ -62,8 +61,7 @@ public class FuelSystem : MonoBehaviour
             float drained = Mathf.Min(fuelTanks[activeTankIndex], remaining);
             fuelTanks[activeTankIndex] -= drained;
             remaining -= drained;
-
-            OnTankChanged?.Invoke(activeTankIndex, fuelTanks[activeTankIndex] / capacityPerTank);
+            fuelChannel.ReportTankChanged(activeTankIndex, fuelTanks[activeTankIndex] / capacityPerTank);
 
             if (fuelTanks[activeTankIndex] <= 0f)
                 activeTankIndex++;
@@ -89,8 +87,7 @@ public class FuelSystem : MonoBehaviour
 
             fuelTanks[activeTankIndex] += AmountToRefill;
             remaining -= AmountToRefill;
-
-            OnTankChanged?.Invoke(activeTankIndex, fuelTanks[activeTankIndex] / capacityPerTank);
+            fuelChannel.ReportTankChanged(activeTankIndex, fuelTanks[activeTankIndex] / capacityPerTank);
 
             if (fuelTanks[activeTankIndex] >= capacityPerTank && activeTankIndex > 0)
                 activeTankIndex--;

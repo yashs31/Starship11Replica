@@ -49,6 +49,7 @@ MonoBehaviour:
   enableRegeneration: 1
   regenDelay: 1
   regenRate: 25
+  fuelChannel: {fileID: 11400000, guid: 29838a36468f7424ea92395633f87db2, type: 2}
 --- !u!1 &4182449947133018899
 GameObject:
   m_ObjectHideFlags: 0
@@ -103,6 +104,8 @@ MonoBehaviour:
   joystickSensitivity: 1
   joystickDeadzone: 0.05
   responseExponent: 1.5
+  fuelSystem: {fileID: 2395464002244107447}
+  fuelBurnRate: 10
 --- !u!54 &1281239422515104098
 Rigidbody:
   m_ObjectHideFlags: 0

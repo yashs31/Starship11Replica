@@ -3,43 +3,43 @@ using UnityEngine;
 
 public class FuelUI : MonoBehaviour
 {
-    [SerializeField] private FuelSystem fuelSystem;
+    [SerializeField] private FuelEventChannelSO fuelChannel;
     [SerializeField] private FuelTankUI tankPrefab;
 
     private readonly List<FuelTankUI> spawnedTanks = new();
 
     private void OnEnable()
     {
-        fuelSystem.OnTankChanged += UpdateTank;
-    }
+        fuelChannel.OnInitialized += BuildTanks;
+        fuelChannel.OnTankChanged += UpdateTank;
 
-    private void Start()
-    {
-        BuildTanks();
+        if (fuelChannel.TankCount > 0)
+            BuildTanks(fuelChannel.TankCount);
     }
 
     private void OnDisable()
     {
-        fuelSystem.OnTankChanged -= UpdateTank;
+        fuelChannel.OnInitialized -= BuildTanks;
+        fuelChannel.OnTankChanged -= UpdateTank;
     }
 
-    public void BuildTanks()
+    private void BuildTanks(int count)
     {
         foreach (FuelTankUI tank in spawnedTanks)
             Destroy(tank.gameObject);
         spawnedTanks.Clear();
 
-        for (int i = 0; i < fuelSystem.TankCount; i++)
+        for (int i = 0; i < count; i++)
         {
             FuelTankUI tank = Instantiate(tankPrefab, transform);
-            tank.SetFill(fuelSystem.GetCurrentTankCapacity(i));
+            tank.SetFill(fuelChannel.LatestFills[i]);
             spawnedTanks.Add(tank);
         }
     }
 
-    private void UpdateTank(int index, float fillPercentage)
+    private void UpdateTank(int index, float normalizedFill)
     {
         if (index >= 0 && index < spawnedTanks.Count)
-            spawnedTanks[index].SetFill(fillPercentage);
+            spawnedTanks[index].SetFill(normalizedFill);
     }
 }
