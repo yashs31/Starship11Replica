@@ -16,6 +16,11 @@ public class Player : MonoBehaviour
     [Header("Fuel")]
     [SerializeField] private FuelSystem fuelSystem;
     [SerializeField] private float fuelBurnRate = 10f; // Units per second
+
+    [Header("Weapons")]
+    [SerializeField] private Projectile projectilePrefab;
+    [SerializeField] private Transform firePoint;
+
     private Vector2 moveInput;
     private bool isThrusting;
     Rigidbody rb;
@@ -87,5 +92,11 @@ public class Player : MonoBehaviour
             isThrusting = true;
         else if (context.canceled)
             isThrusting = false;
+    }
+
+    public void OnFire(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+            ObjectPooler.Instance.Get(projectilePrefab.gameObject, firePoint.position, firePoint.rotation);
     }
 }
