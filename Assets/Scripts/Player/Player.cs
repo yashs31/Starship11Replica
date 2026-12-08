@@ -24,6 +24,7 @@ public class Player : MonoBehaviour
     private Vector2 moveInput;
     private bool isThrusting;
     Rigidbody rb;
+    AudioSource audioSource;
     private void Awake()
     {
         
@@ -31,6 +32,7 @@ public class Player : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        audioSource= GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -50,6 +52,8 @@ public class Player : MonoBehaviour
         if (isThrusting && fuelSystem.TryConsume(fuelBurnRate * Time.fixedDeltaTime))
         {
             rb.AddRelativeForce(Vector3.up * thrustSpeed * Time.fixedDeltaTime);
+            if(!audioSource.isPlaying)
+                audioSource.Play();
         }
     }
     private void UpdateRotation()
@@ -75,7 +79,11 @@ public class Player : MonoBehaviour
         //rb.MoveRotation(rb.rotation * deltaRotation);
     }
 
-
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.TryGetComponent(out IInteractable interactable))
+            interactable.Interact(gameObject);
+    }
     public void OnMove(InputAction.CallbackContext context)
     {
         if (context.canceled)
@@ -91,7 +99,10 @@ public class Player : MonoBehaviour
         if (context.performed)
             isThrusting = true;
         else if (context.canceled)
+        {
             isThrusting = false;
+            audioSource.Stop();
+        }
     }
 
     public void OnFire(InputAction.CallbackContext context)

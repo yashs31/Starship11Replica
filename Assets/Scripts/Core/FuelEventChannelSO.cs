@@ -6,6 +6,7 @@ public class FuelEventChannelSO : ScriptableObject
 {
     public event Action<int> OnInitialized;
     public event Action<int, float> OnTankChanged;
+    public event Action<float> OnRefillRequested;
     public float[] LatestFills { get; private set; }
     public int TankCount => LatestFills?.Length ?? 0;
 
@@ -24,5 +25,5 @@ public class FuelEventChannelSO : ScriptableObject
 
         OnTankChanged?.Invoke(index, normalizedFill);
     }
-
+    public void TryRefill(float amount) => OnRefillRequested?.Invoke(amount);
 }

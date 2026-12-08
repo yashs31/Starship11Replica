@@ -20,6 +20,16 @@ public class FuelSystem : MonoBehaviour
     public int TankCount => tankCount;
     public bool HasFuel => activeTankIndex < fuelTanks.Length && fuelTanks[activeTankIndex] > 0f;
     public bool IsFull => activeTankIndex == 0 && fuelTanks[0] >= capacityPerTank;
+
+    private void OnEnable()
+    {
+        fuelChannel.OnRefillRequested += AddFuel;
+    }
+    private void OnDisable()
+    {
+        fuelChannel.OnRefillRequested -= AddFuel;
+    }
+
     private void Awake()
     {
         fuelTanks = new float[tankCount];
@@ -35,7 +45,6 @@ public class FuelSystem : MonoBehaviour
         if (timeSinceLastConsume >= regenDelay)
             Regenerate(regenRate * Time.deltaTime);
     }
-
     public void RefillAll()
     {
         for (int i = 0; i < fuelTanks.Length; i++)
@@ -46,7 +55,11 @@ public class FuelSystem : MonoBehaviour
         activeTankIndex = 0;
         timeSinceLastConsume = 0f;
     }
-
+    private void AddFuel(float amount)
+    {
+        if (!IsFull && amount > 0f)
+            Regenerate(amount);
+    }
     public bool TryConsume(float amount)
     {
         timeSinceLastConsume = 0f; // Stops regen & resets delay while thrusting
