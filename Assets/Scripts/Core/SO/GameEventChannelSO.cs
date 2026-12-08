@@ -8,7 +8,11 @@ public class GameEventChannelSO : ScriptableObject
     public event Action<string> OnLoadLevelRequested;
     public event Action OnPlayerDied;
 
+    public event Action OnNextLevelRequested;
+
     public void RequestRestart() => OnRestartRequested?.Invoke();
     public void RequestLoadLevel(string sceneName) => OnLoadLevelRequested?.Invoke(sceneName);
     public void RaisePlayerDied() => OnPlayerDied?.Invoke();
+
+    public void RequestNextLevel() => OnNextLevelRequested?.Invoke();
 }

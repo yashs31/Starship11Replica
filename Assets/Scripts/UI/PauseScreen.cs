@@ -8,6 +8,7 @@ public class PauseScreen : MonoBehaviour
 
     [Header("Buttons")]
     [SerializeField] private Button resumeButton;
+    [SerializeField] private Button restartButton;
     [SerializeField] private Button settingsButton;
     [SerializeField] private Button mainMenuButton;
 
@@ -21,6 +22,7 @@ public class PauseScreen : MonoBehaviour
     private void OnEnable()
     {
         resumeButton.onClick.AddListener(OnResumeClicked);
+        restartButton.onClick.AddListener(OnRestartClicked);
         settingsButton.onClick.AddListener(OnSettingsClicked);
         mainMenuButton.onClick.AddListener(OnMainMenuClicked);
     }
@@ -28,6 +30,7 @@ public class PauseScreen : MonoBehaviour
     private void OnDisable()
     {
         resumeButton.onClick.RemoveListener(OnResumeClicked);
+        restartButton.onClick.RemoveListener(OnRestartClicked);
         settingsButton.onClick.RemoveListener(OnSettingsClicked);
         mainMenuButton.onClick.RemoveListener(OnMainMenuClicked);
     }
@@ -64,5 +67,9 @@ public class PauseScreen : MonoBehaviour
     {
         // GameManager.LoadLevel resets Time.timeScale = 1f before loading
         gameChannel.RequestLoadLevel("MainMenu");
+    }
+    private void OnRestartClicked()
+    {
+        gameChannel.RequestLoadLevel(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
     }
 }

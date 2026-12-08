@@ -314,8 +314,8 @@ MonoBehaviour:
   projectilePrefab: {fileID: 8827634807309937306, guid: 7cc56ac2d1b541f42bc39c186d947c77, type: 3}
   firePoint: {fileID: 2181114212831311865}
   thrustSFX: {fileID: 8300000, guid: af3cac1fb7bee574ca93a0073f7c1da4, type: 3}
-  crashSFX: {fileID: 0}
-  successSFX: {fileID: 0}
+  crashSFX: {fileID: 8300000, guid: e0f4bb520e228784780c5eef978ab8b9, type: 3}
+  successSFX: {fileID: 8300000, guid: db6b907bccb1d6740994dd537caeddd3, type: 3}
   mainThrusterVFX: {fileID: 4790796124440989669}
   thrusterLeftVFX: {fileID: 1871697915185553515}
   thrusterRightVFX: {fileID: 260241485146379479}
