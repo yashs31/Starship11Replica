@@ -8,10 +8,6 @@ public class Player : MonoBehaviour
     [SerializeField] float thrustSpeed = 100f;
     [SerializeField] float rotationSpeed = 90f;
 
-    [Header("SFX")]
-    [SerializeField] private AudioClip thrustSFX;
-    [SerializeField] private AudioClip crashSFX;
-
     [Header("Joystick Settings")]
     [SerializeField, Range(0.1f, 3f)] float joystickSensitivity = 1f;
     [SerializeField, Range(0f, 0.3f)] float joystickDeadzone = 0.05f;
@@ -24,6 +20,17 @@ public class Player : MonoBehaviour
     [Header("Weapons")]
     [SerializeField] private Projectile projectilePrefab;
     [SerializeField] private Transform firePoint;
+
+    [Header("SFX")]
+    [SerializeField] private AudioClip thrustSFX;
+    [SerializeField] private AudioClip crashSFX;
+
+    [SerializeField] private AudioClip successSFX;
+
+    [Header("VFX")]
+    [SerializeField] ParticleSystem mainThrusterVFX;
+    [SerializeField] ParticleSystem thrusterLeftVFX;
+    [SerializeField] ParticleSystem thrusterRightVFX;
 
     private Vector2 moveInput;
     private bool isThrusting;
@@ -59,6 +66,8 @@ public class Player : MonoBehaviour
             rb.AddRelativeForce(Vector3.up * thrustSpeed * Time.fixedDeltaTime);
             if(!audioSource.isPlaying)
                 audioSource.PlayOneShot(thrustSFX);
+            if(!mainThrusterVFX.isPlaying)
+                mainThrusterVFX.Play();
         }
     }
     private void UpdateRotation()
@@ -78,6 +87,24 @@ public class Player : MonoBehaviour
         Quaternion deltaRotation = Quaternion.Euler(0f, 0f, angle);
         rb.MoveRotation(rb.rotation * deltaRotation);
 
+        if (angle > 0)
+        {
+            if (!thrusterRightVFX.isPlaying)
+            {
+                thrusterRightVFX.Play();
+                thrusterLeftVFX.Stop();
+            }
+
+        }
+        else if (angle < 0)
+        {
+            if (!thrusterLeftVFX.isPlaying)
+            {
+                thrusterLeftVFX.Play();
+                thrusterRightVFX.Stop();
+            }
+        }
+
         ////dont let physics system take over rotation we need to manually rotate the player
         //float angle = -moveInput.x * rotationSpeed * Time.fixedDeltaTime;
         //Quaternion deltaRotation = Quaternion.Euler(0f, 0f, angle);
@@ -86,6 +113,8 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if(isDead)
+            return;
         if (other.TryGetComponent(out IInteractable interactable))
         {
             interactable.Interact(gameObject);
@@ -95,6 +124,9 @@ public class Player : MonoBehaviour
         {
             case "Hostile":
                 StartDeathSequence();
+                break;
+            case "Finish":
+                StartFinishSequence();
                 break;
         }
 
@@ -121,6 +153,9 @@ public class Player : MonoBehaviour
         {
             isThrusting = false;
             audioSource.Stop();
+            mainThrusterVFX.Stop();
+            thrusterLeftVFX.Stop();
+            thrusterRightVFX.Stop();
         }
     }
 
@@ -140,7 +175,16 @@ public class Player : MonoBehaviour
     private void StartDeathSequence()
     {
         isDead = true;
-        audioSource.PlayOneShot(crashSFX);
+        if(crashSFX)
+            audioSource.PlayOneShot(crashSFX);
+        GameManager.Instance.RestartLevel();
+    }
+
+    private void StartFinishSequence()
+    {
+        if(successSFX)
+            audioSource.PlayOneShot(successSFX);
+        audioSource.Stop();
         GameManager.Instance.RestartLevel();
     }
 }
