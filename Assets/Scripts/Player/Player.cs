@@ -37,6 +37,7 @@ public class Player : MonoBehaviour
     private bool isDead;
     Rigidbody rb;
     AudioSource audioSource;
+    private float savedJoystickSensi;
     private void Awake()
     {
         
@@ -45,6 +46,7 @@ public class Player : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         audioSource= GetComponent<AudioSource>();
+        savedJoystickSensi = PlayerPrefs.GetFloat(UniversalConstants.PlayerPrefsKeys.SensitivityKey, 1f);
     }
 
     // Update is called once per frame
@@ -83,7 +85,8 @@ public class Player : MonoBehaviour
         float curved = Mathf.Pow(remapped, responseExponent) * Mathf.Sign(moveInput.x);
 
         // 3. Apply sensitivity multiplier and base rotation speed
-        float angle = -curved * joystickSensitivity * rotationSpeed * Time.fixedDeltaTime;
+        //float angle = -curved * joystickSensitivity * rotationSpeed * Time.fixedDeltaTime;
+        float angle = -curved * savedJoystickSensi * rotationSpeed * Time.fixedDeltaTime;
         Quaternion deltaRotation = Quaternion.Euler(0f, 0f, angle);
         rb.MoveRotation(rb.rotation * deltaRotation);
 
