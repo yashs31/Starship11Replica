@@ -8,6 +8,10 @@ public class Player : MonoBehaviour
     [SerializeField] float thrustSpeed = 100f;
     [SerializeField] float rotationSpeed = 90f;
 
+    [Header("SFX")]
+    [SerializeField] private AudioClip thrustSFX;
+    [SerializeField] private AudioClip crashSFX;
+
     [Header("Joystick Settings")]
     [SerializeField, Range(0.1f, 3f)] float joystickSensitivity = 1f;
     [SerializeField, Range(0f, 0.3f)] float joystickDeadzone = 0.05f;
@@ -23,6 +27,7 @@ public class Player : MonoBehaviour
 
     private Vector2 moveInput;
     private bool isThrusting;
+    private bool isDead;
     Rigidbody rb;
     AudioSource audioSource;
     private void Awake()
@@ -53,7 +58,7 @@ public class Player : MonoBehaviour
         {
             rb.AddRelativeForce(Vector3.up * thrustSpeed * Time.fixedDeltaTime);
             if(!audioSource.isPlaying)
-                audioSource.Play();
+                audioSource.PlayOneShot(thrustSFX);
         }
     }
     private void UpdateRotation()
@@ -82,10 +87,22 @@ public class Player : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent(out IInteractable interactable))
+        {
             interactable.Interact(gameObject);
+        }
+
+        switch (other.gameObject.tag)
+        {
+            case "Hostile":
+                StartDeathSequence();
+                break;
+        }
+
     }
     public void OnMove(InputAction.CallbackContext context)
     {
+        if(isDead)
+            return;
         if (context.canceled)
         {
             moveInput = Vector2.zero;
@@ -96,6 +113,8 @@ public class Player : MonoBehaviour
 
     public void OnThrust(InputAction.CallbackContext context)
     {
+        if (isDead)
+            return;
         if (context.performed)
             isThrusting = true;
         else if (context.canceled)
@@ -107,7 +126,21 @@ public class Player : MonoBehaviour
 
     public void OnFire(InputAction.CallbackContext context)
     {
+        if (isDead)
+            return;
         if (context.performed)
-            ObjectPooler.Instance.Get(projectilePrefab.gameObject, firePoint.position, firePoint.rotation);
+            OnFireWeapon();
+    }
+
+    private void OnFireWeapon()
+    {
+        ObjectPooler.Instance.Get(projectilePrefab.gameObject, firePoint.position, firePoint.rotation);
+    }
+
+    private void StartDeathSequence()
+    {
+        isDead = true;
+        audioSource.PlayOneShot(crashSFX);
+        GameManager.Instance.RestartLevel();
     }
 }
