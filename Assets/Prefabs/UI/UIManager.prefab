@@ -48,8 +48,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   uiChannel: {fileID: 11400000, guid: b30baffa3b3de5d48844b43335c98f34, type: 2}
+  gameChannel: {fileID: 11400000, guid: 6296f6971e9e3b643b67fd67d82385e7, type: 2}
   pauseScreen: {fileID: 1112539791330461678}
   settingsScreen: {fileID: 33589033106076382}
+  winScreen: {fileID: 0}
 --- !u!1001 &5259723950691088737
 PrefabInstance:
   m_ObjectHideFlags: 0

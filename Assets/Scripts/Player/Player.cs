@@ -4,9 +4,16 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    [Header("Channels")]
+    [SerializeField] private GameEventChannelSO gameChannel;
+
     [Header("Movement Config")]
     [SerializeField] float thrustSpeed = 100f;
     [SerializeField] float rotationSpeed = 90f;
+
+    [Header("Weak Point")]
+    [SerializeField] private SphereCollider topCollider;
 
     [Header("Joystick Settings")]
     [SerializeField, Range(0.1f, 3f)] float joystickSensitivity = 1f;
@@ -31,6 +38,8 @@ public class Player : MonoBehaviour
     [SerializeField] ParticleSystem mainThrusterVFX;
     [SerializeField] ParticleSystem thrusterLeftVFX;
     [SerializeField] ParticleSystem thrusterRightVFX;
+    [SerializeField] ParticleSystem deathVFX;
+    [SerializeField] ParticleSystem successVFX;
 
     private Vector2 moveInput;
     private bool isThrusting;
@@ -57,6 +66,7 @@ public class Player : MonoBehaviour
 
     private void FixedUpdate()
     {
+        rb.angularVelocity = Vector3.zero;
         UpdateMovement();
         UpdateRotation();
     }
@@ -114,26 +124,7 @@ public class Player : MonoBehaviour
         //rb.MoveRotation(rb.rotation * deltaRotation);
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if(isDead)
-            return;
-        if (other.TryGetComponent(out IInteractable interactable))
-        {
-            interactable.Interact(gameObject);
-        }
-
-        switch (other.gameObject.tag)
-        {
-            case "Hostile":
-                StartDeathSequence();
-                break;
-            case "Finish":
-                StartFinishSequence();
-                break;
-        }
-
-    }
+    
     public void OnMove(InputAction.CallbackContext context)
     {
         if(isDead)
@@ -178,16 +169,73 @@ public class Player : MonoBehaviour
     private void StartDeathSequence()
     {
         isDead = true;
-        if(crashSFX)
+        StopThrusters();
+
+        if (crashSFX)
             audioSource.PlayOneShot(crashSFX);
-        GameManager.Instance.RestartLevel();
+        if (deathVFX)
+            deathVFX.Play();
+        gameChannel.RaisePlayerDied();
+    }
+
+    private void StopThrusters()
+    {
+        isThrusting = false;
+        moveInput = Vector2.zero;
+        audioSource.Stop();
+        mainThrusterVFX.Stop();
+        thrusterLeftVFX.Stop();
+        thrusterRightVFX.Stop();
     }
 
     private void StartFinishSequence()
     {
-        if(successSFX)
+        isDead = true; // Locks input and prevents re-triggering
+        StopThrusters();
+
+        if (successSFX)
             audioSource.PlayOneShot(successSFX);
-        audioSource.Stop();
-        GameManager.Instance.RestartLevel();
+        if (successVFX)
+            successVFX.Play();
+        gameChannel.RaiseLevelWon();
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (isDead)
+            return;
+
+        if (other.TryGetComponent(out IInteractable interactable))
+        {
+            interactable.Interact(gameObject);
+        }
+
+        if (other.gameObject.CompareTag("Finish"))
+        {
+            StartFinishSequence();
+        }
+
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (isDead)
+            return;
+
+        // 1. Die if any hostile (non-trigger) object is hit
+        if (collision.gameObject.CompareTag("Hostile"))
+        {
+            StartDeathSequence();
+            return;
+        }
+
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            if (collision.GetContact(i).thisCollider == topCollider)
+            {
+                StartDeathSequence();
+                return;
+            }
+        }
     }
 }

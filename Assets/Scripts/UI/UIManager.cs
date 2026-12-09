@@ -4,11 +4,12 @@ public class UIManager : MonoBehaviour
 {
     [Header("Channels")]
     [SerializeField] private UIEventChannelSO uiChannel;
+    [SerializeField] private GameEventChannelSO gameChannel;
 
     [Header("UI References")]
     [SerializeField] private PauseScreen pauseScreen;
     [SerializeField] private SettingsScreen settingsScreen;
-
+    [SerializeField] private WinScreen winScreen;
     private bool isPaused;
 
     private void Awake()
@@ -23,6 +24,7 @@ public class UIManager : MonoBehaviour
         uiChannel.OnTogglePauseRequested += TogglePause;
         uiChannel.OnOpenSettingsRequested += OpenSettings;
         uiChannel.OnCloseSettingsRequested += CloseSettings;
+        gameChannel.OnLevelWon += OpenWinScreen;
     }
 
     private void OnDisable()
@@ -32,6 +34,7 @@ public class UIManager : MonoBehaviour
         uiChannel.OnTogglePauseRequested -= TogglePause;
         uiChannel.OnOpenSettingsRequested -= OpenSettings;
         uiChannel.OnCloseSettingsRequested -= CloseSettings;
+        gameChannel.OnLevelWon -= OpenWinScreen;
     }
 
     public void TogglePause()
@@ -60,5 +63,10 @@ public class UIManager : MonoBehaviour
     {
         if (settingsScreen != null)
             settingsScreen.Close();
+    }
+    private void OpenWinScreen()
+    {
+        if (winScreen != null)
+            winScreen.Open();
     }
 }

@@ -64,45 +64,6 @@ public class WinScreen : MonoBehaviour
             winCanvas.enabled = false;
     }
 
-    private void OnProceedClicked()
-    {
-        string targetScene = nextLevelSceneName;
-
-        // If no scene name is specified, get the next scene from Build Settings
-        if (string.IsNullOrEmpty(targetScene))
-        {
-            int nextIndex = SceneManager.GetActiveScene().buildIndex + 1;
-            if (nextIndex < SceneManager.sceneCountInBuildSettings)
-            {
-                string scenePath = SceneUtility.GetScenePathByBuildIndex(nextIndex);
-                targetScene = Path.GetFileNameWithoutExtension(scenePath);
-            }
-            else
-            {
-                // Fallback to MainMenu if this was the last level
-                targetScene = mainMenuSceneName;
-            }
-        }
-
-        LoadScene(targetScene);
-    }
-
-    private void OnMainMenuClicked()
-    {
-        LoadScene(mainMenuSceneName);
-    }
-
-    private void LoadScene(string sceneName)
-    {
-        if (gameChannel != null)
-        {
-            // GameManager.LoadLevel resets Time.timeScale = 1f before loading
-            gameChannel.RequestLoadLevel(sceneName);
-        }
-        else
-        {
-            Time.timeScale = 1f;
-            SceneManager.LoadScene(sceneName);
-        }
-    }
+    private void OnProceedClicked() => gameChannel.RequestNextLevel();
+    private void OnMainMenuClicked() => gameChannel.RequestLoadLevel("MainMenu");
 }

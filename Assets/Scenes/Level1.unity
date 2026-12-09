@@ -215,7 +215,7 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
@@ -661,6 +661,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 211513775}
+  - component: {fileID: 211513776}
   m_Layer: 0
   m_Name: Level
   m_TagString: Untagged
@@ -726,6 +727,21 @@ Transform:
   - {fileID: 1489493782}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &211513776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 211513774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9400146e1d9445040aa9789c3b93b0c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelManager
+  gameChannel: {fileID: 11400000, guid: 6296f6971e9e3b643b67fd67d82385e7, type: 2}
+  levelIndex: 1
+  nextLevelDelay: 2
 --- !u!1001 &254979433
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2029,7 +2045,7 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
@@ -2123,7 +2139,7 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
@@ -2217,7 +2233,7 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
@@ -2565,7 +2581,7 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
@@ -4195,6 +4211,22 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 601240961433768605, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 601240961433768605, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 601240961433768605, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 601240961433768605, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 714108243384939668, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4273,6 +4305,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4284163413300632236, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4991129657681096501, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4991129657681096501, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4991129657681096501, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4991129657681096501, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5576025132954097250, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}

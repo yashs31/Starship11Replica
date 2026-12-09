@@ -1,12 +1,15 @@
+using System.Collections;
 using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private GameEventChannelSO gameChannel;
+    [SerializeField] private float deathRestartDelay = 2f;
     public static GameManager Instance { get; private set; }
-
+    private Coroutine transitionCoroutine;
     private void Awake()
     {
         if(Instance != null && Instance != this)
@@ -38,15 +41,36 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
-    public void LoadLevel(string sceneName)
+    public void LoadLevel(string sceneName,float delay)
     {
+        if (transitionCoroutine != null)
+            StopCoroutine(transitionCoroutine);
+
+        if (delay <= 0f)
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(sceneName);
+        }
+        else
+        {
+            transitionCoroutine = StartCoroutine(LoadLevelAfterDelay(sceneName, delay));
+        }
+    }
+    private IEnumerator LoadLevelAfterDelay(string sceneName, float delay)
+    {
+        yield return new WaitForSecondsRealtime(delay);
         Time.timeScale = 1f;
         SceneManager.LoadScene(sceneName);
     }
-
+    private IEnumerator RestartAfterDelay(float delay)
+    {
+        yield return new WaitForSecondsRealtime(delay);
+        RestartLevel();
+    }
     private void HandlePlayerDied()
     {
-        // Trigger Game Over UI, or Invoke(nameof(RestartLevel), 1.5f);
-        RestartLevel();
+        if (transitionCoroutine != null)
+            StopCoroutine(transitionCoroutine);
+        transitionCoroutine = StartCoroutine(RestartAfterDelay(deathRestartDelay));
     }
 }
