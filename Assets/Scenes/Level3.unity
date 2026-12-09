@@ -1132,8 +1132,8 @@ MonoBehaviour:
   IgnoreTimeScale: 0
   WorldUpOverride: {fileID: 0}
   ChannelMask: -1
-  UpdateMethod: 0
-  BlendUpdateMethod: 0
+  UpdateMethod: 1
+  BlendUpdateMethod: 1
   LensModeOverride:
     Enabled: 0
     DefaultMode: 2
@@ -5880,6 +5880,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 827468211790554488, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1214341743616140379, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -5952,6 +5956,22 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3581408294482119547, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3581408294482119547, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3581408294482119547, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3581408294482119547, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4284163413300632236, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -6003,6 +6023,10 @@ PrefabInstance:
     - target: {fileID: 5614090529539388065, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6667934247737372335, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7961093323540397589, guid: 8347b60ea09c7ca4590c7434b4556b92, type: 3}
       propertyPath: m_Name
@@ -6095,6 +6119,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 330585546}
+  - {fileID: 1568686012}
   - {fileID: 410087041}
   - {fileID: 7450401419647199500}
   - {fileID: 8064057588171272843}
@@ -6102,7 +6127,6 @@ SceneRoots:
   - {fileID: 7434971691532079726}
   - {fileID: 1213590118662897081}
   - {fileID: 3699575737057428779}
-  - {fileID: 1568686012}
   - {fileID: 1775131167}
   - {fileID: 211513775}
   - {fileID: 265224215}
