@@ -47,3 +47,5 @@ MonoBehaviour:
   initialPools:
   - prefab: {fileID: 6641997560625521097, guid: 7cc56ac2d1b541f42bc39c186d947c77, type: 3}
     initialCount: 5
+  - prefab: {fileID: 5438302934447706170, guid: fc0e7199412d7324ca4e2218220659fd, type: 3}
+    initialCount: 5

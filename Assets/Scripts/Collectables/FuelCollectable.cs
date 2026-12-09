@@ -10,10 +10,4 @@ public class FuelCollectable : CollectableBase
         fuelChannel.TryRefill(fuelAmount);
         return true;
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
